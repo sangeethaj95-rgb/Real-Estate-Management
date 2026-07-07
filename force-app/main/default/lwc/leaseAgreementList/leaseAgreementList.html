@@ -1,0 +1,79 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 07-07-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+
+    <lightning-card title="Lease Agreements">
+
+        <lightning-button
+            label="Create Agreement"
+            slot="actions"
+            onclick={handleNew}>
+        </lightning-button>
+
+        <div class="slds-p-around_small">
+
+        <lightning-button
+            label="New Agreement"
+            variant="brand"
+            onclick={handleNew}>
+        </lightning-button>
+
+        </div>
+
+        <lightning-datatable
+            key-field="Id"
+            data={agreements}
+            columns={columns}
+            hide-checkbox-column>
+        </lightning-datatable>
+
+        <div class="slds-p-around_medium slds-align_absolute-center">
+
+            <lightning-button
+                label="Previous"
+                onclick={previousPage}>
+            </lightning-button>
+
+            <lightning-button
+                label="Next"
+                onclick={nextPage}
+                class="slds-m-left_small">
+            </lightning-button>
+
+        </div>
+
+    </lightning-card>
+
+    <template if:true={showModal}>
+
+    <section
+        role="dialog"
+        tabindex="-1"
+        class="slds-modal slds-fade-in-open">
+
+        <div class="slds-modal__container">
+
+            <div class="slds-modal__content slds-p-around_medium">
+
+                <c-create-lease-agreement
+                    onsuccess={handleSuccess}
+                    oncancel={closeModal}>
+                </c-create-lease-agreement>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="slds-backdrop slds-backdrop_open"></div>
+
+</template>
+
+
+</template>

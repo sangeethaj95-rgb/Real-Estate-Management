@@ -1,0 +1,190 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 07-06-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+
+    <lightning-card title="New Property">
+
+        <div class="slds-p-around_medium">
+
+            <lightning-input
+                label="Property Name"
+                value={property.Name}
+                data-field="Name"
+                onchange={handleChange}
+                required>
+            </lightning-input>
+
+            <lightning-textarea
+                label="Address"
+                value={property.Address__c}
+                data-field="Address__c"
+                onchange={handleChange}
+                required>
+            </lightning-textarea>
+
+            <div class="slds-grid slds-gutters">
+
+                
+                
+                <div class="slds-col">
+                    <lightning-combobox
+    label="Country"
+    value={property.Country__c}
+    options={countryOptions}
+    data-field="Country__c"
+    onchange={handleChange}
+    required>
+</lightning-combobox>
+                </div>
+
+                <div class="slds-col">
+                    <lightning-combobox
+    label="State"
+    value={property.State__c}
+    options={stateOptions}
+    data-field="State__c"
+    onchange={handleChange}
+    required>
+</lightning-combobox>
+                </div>
+
+            </div>
+
+            <div class="slds-grid slds-gutters">
+
+                <div class="slds-col">
+                    <lightning-combobox
+    label="City"
+    value={property.City__c}
+    options={cityOptions}
+    data-field="City__c"
+    onchange={handleChange}
+    required>
+</lightning-combobox>
+                </div>
+
+                <div class="slds-col">
+                    <lightning-input
+                        label="Postal Code"
+                        value={property.Postal_Code__c}
+                        data-field="Postal_Code__c"
+                        onchange={handleChange}
+                        required>
+                    </lightning-input>
+                </div>
+
+            </div>
+
+            <div class="slds-grid slds-gutters">
+
+                <div class="slds-col">
+                    <lightning-combobox
+    label="Type"
+    value={property.Type__c}
+    options={typeOptions}
+    data-field="Type__c"
+    onchange={handleChange}
+    required>
+</lightning-combobox>
+                </div>
+
+                <div class="slds-col">
+                    <lightning-combobox
+    label="Status"
+    value={property.Status__c}
+    options={statusOptions}
+    data-field="Status__c"
+    onchange={handleChange}
+    required>
+</lightning-combobox>
+                </div>
+
+            </div>
+
+            <lightning-combobox
+    label="Furnishing Status"
+    value={property.Furnishing_Status__c}
+    options={furnishingOptions}
+    data-field="Furnishing_Status__c"
+    onchange={handleChange}>
+</lightning-combobox>
+
+            <lightning-input
+                type="number"
+                label="Rent"
+                value={property.Rent__c}
+                data-field="Rent__c"
+                onchange={handleChange}
+                required>
+            </lightning-input>
+
+            <lightning-textarea
+                label="Description"
+                value={property.Description__c}
+                data-field="Description__c"
+                onchange={handleChange}
+                required>
+            </lightning-textarea>
+
+            <div class="slds-m-top_medium">
+
+                <lightning-input
+                    type="file"
+                    label="Property Images"
+                    multiple
+                    accept=".jpg,.jpeg,.png"
+                    onchange={handleFileChange}>
+                </lightning-input>
+
+            </div>
+
+            <template if:true={hasPreviewImages}>
+                <div class="slds-grid slds-wrap slds-m-top_medium">
+
+                    <template for:each={previewImages} for:item="img">
+
+                        <div
+                            key={img.name}
+                            class="slds-size_1-of-4 slds-p-around_small">
+
+                            <img
+                                src={img.url}
+                                alt={img.name}
+                                style="width:120px;height:120px;border:1px solid #ccc;" />
+
+                            <p class="slds-truncate">{img.name}</p>
+
+                        </div>
+
+                    </template>
+
+                </div>
+            </template>
+
+            <div class="slds-m-top_large slds-align_absolute-center">
+
+                <lightning-button
+                    label="Save"
+                    variant="brand"
+                    onclick={saveProperty}>
+                </lightning-button>
+
+                <lightning-button
+                    label="Cancel"
+                    variant="neutral"
+                    onclick={handleCancel}
+                    class="slds-m-left_small">
+                </lightning-button>
+
+            </div>
+
+        </div>
+
+    </lightning-card>
+
+</template>

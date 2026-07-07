@@ -1,0 +1,35 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 07-05-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+
+    <lightning-card title="Tenant List">
+
+        <lightning-datatable
+            key-field="Id"
+            data={tenants}
+            columns={columns}>
+        </lightning-datatable>
+
+        <div class="slds-p-around_medium slds-align_absolute-center">
+
+            <lightning-button
+                label="Previous"
+                onclick={previousPage}>
+            </lightning-button>
+
+            <lightning-button
+                label="Next"
+                onclick={nextPage}
+                class="slds-m-left_small">
+            </lightning-button>
+
+        </div>
+
+    </lightning-card>
+
+</template>
